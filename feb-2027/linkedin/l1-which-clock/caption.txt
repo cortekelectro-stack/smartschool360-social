@@ -1,0 +1,19 @@
+In a lot of schools, the office clock and the staff room clock do not agree.
+
+Two minutes fast here. Three minutes slow there.
+
+It sounds like nothing. Until you watch what it does to a school day.
+
+The teacher in Room 4 goes by the staff room clock and keeps teaching. The bell rings early by the office clock. Half the class is already packing up.
+
+Then the next period starts late. Then recess is short. By the last period, nobody is sure whose time is right.
+
+The bell is supposed to be the one clock everyone trusts. But a bell rung by hand is only as accurate as the clock the person is looking at.
+
+This is one small thing we fixed in Smart School 360. The controller sets its own time from the internet over Wi-Fi. So the bell does not follow the nearest wall clock. It follows the correct time, and everyone else can follow the bell.
+
+No more "which clock is right?" in the staff meeting.
+
+Principals, which clock in your school is the one everyone actually believes?
+
+#SchoolLeadership #SchoolAdministration #Principals
