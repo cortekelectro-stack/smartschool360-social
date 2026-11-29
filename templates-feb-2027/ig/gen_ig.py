@@ -54,19 +54,27 @@ P['post-2-four-myths']=[cover_graphic(1,n,'Myth vs fact','4 myths about<br><span
 
 # ---------- 3. Last-classroom test (single, AI photo cover) ----------
 chk=''.join(f'<div style="display:flex;align-items:center;gap:18px;padding:18px 26px;border-radius:22px;background:#171411;border:2px solid #2a2622"><span style="flex:none;width:44px;height:44px;border-radius:12px;border:3px solid var(--lime)"></span><span style="font:800 38px {BC}">{t}</span></div>' for t in ['The last classroom','The far corridor','The playground'])
-rooms=''.join(f'<div style="position:absolute;left:{80+k*118}px;top:300px;width:106px;height:150px;border-radius:14px;background:{"#171411" if k<7 else "var(--lime)"};border:2px solid {"#2a2622" if k<7 else "var(--lime)"};display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;font:800 30px {BC};color:{"rgba(255,255,255,%.2f)"%(1-k*0.11) if k<7 else "var(--ink)"}">{k+1}</div>' for k in range(8))
-waves=''.join(f'<div style="position:absolute;left:{132-r}px;top:{560-r}px;width:{2*r}px;height:{2*r}px;border-radius:50%;border:4px solid rgba(163,207,68,{max(0.06,0.7-j*0.11):.2f})"></div>' for j,r in enumerate([40,100,170,250,340,440,560]))
-spk='<div style="position:absolute;left:100px;top:528px;width:64px;height:64px;border-radius:18px;background:var(--lime);display:flex;align-items:center;justify-content:center"><svg width=36 height=36 viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="#0B0907"/><path d="M16 8a5 5 0 010 8M19 5a9 9 0 010 14" stroke="#0B0907" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>'
-plan=('<div style="position:absolute;left:0;right:0;top:250px;height:420px;overflow:hidden">'
- +'<div style="position:absolute;left:80px;right:80px;top:470px;height:4px;background:#24201C"></div>'
- +waves.replace('top:','top:').replace('560-','310-')+'</div>')
+lv=[5,5,4,3,3,2,1,0]
+def meter(n,on):
+    return '<div style="display:flex;align-items:flex-end;gap:5px;height:56px">'+''.join(f'<i style="display:block;width:11px;height:{12+k*11}px;border-radius:3px;background:{("#0B0907" if on else "var(--lime)") if k<n else ("rgba(11,9,7,.25)" if on else "#2f2a25")}"></i>' for k in range(5))+'</div>'
+spk='<svg width=40 height=40 viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="#0B0907"/><path d="M16 8a5 5 0 010 8M19 5a9 9 0 010 14" stroke="#0B0907" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
+boxes=''
+for k in range(8):
+    office=k==0; last=k==7
+    lab='OFFICE' if office else f'ROOM {k}'
+    bg='var(--lime)' if office else '#171411'
+    bd='3px dashed #FF7A5C' if last else ('0' if office else '2px solid #2a2622')
+    col='#0B0907' if office else '#fff'
+    top_=spk if office else (f'<div style="font:800 54px/1 {BC};color:#FF7A5C">?</div>' if last else f'<div style="font:800 54px/1 {BC};color:#fff">{k}</div>')
+    boxes+=(f'<div style="flex:1;height:250px;border-radius:18px;background:{bg};border:{bd};display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:22px 0 20px">'
+            f'{top_}{meter(lv[k],office)}<div style="font:700 13px Barlow;letter-spacing:2px;color:{col};opacity:.75">{lab}</div></div>')
+plan=(f'<div style="position:absolute;left:var(--m);right:var(--m);top:290px;display:flex;gap:10px">{boxes}</div>'
+ +'<div style="position:absolute;left:var(--m);right:var(--m);top:570px;height:4px;background:#2a2622"></div>'
+ +'<div style="position:absolute;left:var(--m);top:590px;font:700 18px Barlow;letter-spacing:3px;color:var(--lime)">LOUD HERE</div>'
+ +'<div style="position:absolute;right:var(--m);top:590px;font:700 18px Barlow;letter-spacing:3px;color:#FF7A5C">BUT HERE?</div>')
 P['post-3-last-classroom-test']=[page('dark',top(chip('Try this tomorrow'))
- +'<div class=eyebrow style="top:200px">Office speaker &#8594; far corridor</div>'
- +rooms
- +'<div style="position:absolute;left:0;right:0;top:470px;height:260px;overflow:hidden">'+''.join(f'<div style="position:absolute;left:{132-r}px;top:{90-r}px;width:{2*r}px;height:{2*r}px;border-radius:50%;border:4px solid rgba(163,207,68,{max(0.05,0.75-j*0.12):.2f})"></div>' for j,r in enumerate([40,110,200,300,420,560,720]))+'</div>'
- +spk.replace('top:528px','top:528px')
- +'<div style="position:absolute;left:190px;top:545px;font:700 19px Barlow;letter-spacing:3px;color:var(--lime)">OFFICE</div>'
- +'<div style="position:absolute;right:80px;top:470px;font:700 19px Barlow;letter-spacing:3px;color:var(--lime)">ROOM 8 · CAN THEY HEAR IT?</div>'
+ +'<div class=eyebrow style="top:205px">How loud is the bell, room by room?</div>'
+ +plan
  +'<div class=copy style="top:680px"><div class=h style="font-size:116px">Can the last<br>classroom <span>hear<br>your bell?</span></div></div>'
  +'<div style="position:absolute;left:var(--m);right:var(--m);top:1045px;font:500 30px/1.4 Barlow;color:#BDB7AF">When the next bell rings, stand here and listen:</div>'
  +f'<div style="position:absolute;left:var(--m);right:var(--m);top:1105px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px">'+''.join(f'<div style="display:flex;align-items:center;gap:14px;padding:20px 20px;border-radius:20px;background:#171411;border:2px solid #2a2622"><span style="flex:none;width:36px;height:36px;border-radius:10px;border:3px solid var(--lime)"></span><span style="font:800 32px/1 {BC}">{t}</span></div>' for t in ['Last classroom','Far corridor','Playground'])+'</div>'
