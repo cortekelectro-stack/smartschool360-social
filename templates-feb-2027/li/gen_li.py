@@ -30,7 +30,7 @@ for k,(m,f) in enumerate(myths):
      +f'<div class=abs style="left:80px;right:80px;top:640px;background:var(--lime);border-radius:28px;padding:50px 50px 56px"><div class=m style="font-size:18px">Fact</div><div style="margin-top:22px;font:700 50px/1.22 Inter Tight;letter-spacing:-1px">{f}</div></div>'
      +ft(f'{k+2:02d} / 06',W,'color:var(--mute)'),bg='background:var(--paper)'))
 pages.append(pg(hd()+'<div class="abs m" style="left:80px;top:200px;color:var(--ink)">Heard another one?</div>'+T(240,'Which myth did<br>your school<br>hear first?',100)
-  +'<div class=abs style="left:80px;right:80px;top:640px;height:430px;border-radius:32px;background:#fff;overflow:hidden"><img src=device-front-white.png style="position:absolute;left:50%;top:50%;width:620px;transform:translate(-50%,-50%)"></div>'
+  +'<div class=abs style="left:80px;right:80px;top:640px;height:430px;border-radius:32px;background:var(--ink);padding:50px"><div class=m style="color:#8D8F87;font-size:18px">Myth 5 of 4</div><div style="margin-top:40px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#55574F 0 26px,transparent 26px 40px)"></div><div style="margin-top:80px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#55574F 0 26px,transparent 26px 40px);width:70%"></div><div class=m style="margin-top:80px;color:var(--lime);font-size:20px">Your turn →</div></div>'
   +S(1110,'Tell us in the comments. We will answer it honestly.','var(--ink)')
   +ft('06 / 06',W,'color:var(--ink)'),bg='background:var(--lime)'))
 P['l2-four-myths']=pages
